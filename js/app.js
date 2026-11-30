@@ -25,6 +25,7 @@
   let mercado = { fiis: {}, ranking: [], erros: {} };
   let ocupado = false, ctl = null;
   let linhaSel = null;
+  let listaAc = null; /* sugestões do autocompletar; refeita quando carteira ou mercado mudam */
 
   const salvarCarteira = () => { if (!gravar("fiis.carteira", carteira)) setStatus("Não foi possível salvar neste navegador (modo anônimo?)."); };
   const setStatus = (t) => { $("status").textContent = t; };
@@ -65,6 +66,7 @@
   }
 
   function render() {
+    listaAc = null;
     const fiis = fiisAtuais();
     const todas = fiis.map(f => ({ f, c: calc(f, cfg), pvp: Number.isFinite(f.extra.pvp) ? f.extra.pvp : NaN }));
     let linhas = filtroTipos ? todas.filter(r => filtroTipos.has(r.f.tipo || "OUTRO")) : todas.slice();
@@ -80,19 +82,13 @@
     for (const th of document.querySelectorAll("th[data-sort]")) th.setAttribute("aria-sort", ordem && ordem.chave === th.dataset.sort ? (ordem.dir > 0 ? "ascending" : "descending") : "none");
 
     const tb = $("tbody"); tb.textContent = "";
-    if (!fiis.length) tb.append(el("tr", {}, el("td", { class: "empty", colspan: "22", text: "Nenhum FII na carteira. Adicione o primeiro no formulário abaixo." })));
+    if (!fiis.length) tb.append(el("tr", {}, el("td", { class: "empty", colspan: "22", text: "Nenhum FII na carteira. Adicione o primeiro no card “Adicionar FII” acima." })));
     else if (!linhas.length) tb.append(el("tr", {}, el("td", { class: "empty", colspan: "22", text: "Nenhum FII dos tipos selecionados." })));
     const tot = { C: 0, F: 0, Gs: 0, Gn: 0, I: 0, J: 0, M: 0, N: 0, O: 0, P: 0, R: 0, L: 0 };
     for (const { f, c, pvp } of linhas) {
       tot.C += c.C; tot.F += c.F; if (c.D) { tot.Gs += c.G; tot.Gn++; } tot.I += c.I; tot.J += c.J; tot.M += c.M; tot.N += c.N; tot.O += c.O; tot.P += c.P; tot.R += c.R; tot.L += c.L;
       const t = f.tipo || "OUTRO";
 
-      const qty = el("input", { class: "qty", type: "number", min: "0", step: "1", id: "qty-" + f.id, "aria-label": "Quantidade de " + f.id });
-      qty.value = c.C;
-      qty.addEventListener("change", () => {
-        const b = carteira.find(x => x.id === f.id); if (!b) return;
-        b.qtd = Math.max(0, Math.round(+qty.value || 0)); salvarCarteira(); render();
-      });
 
       const tk = el("td", { class: "tk" }, el("b", { text: f.id }));
       const erro = mercado.erros && mercado.erros[f.id];
@@ -112,7 +108,7 @@
       const tr = el("tr", { class: linhaSel === f.id ? "sel" : null, "data-id": f.id });
       tb.append(tr);
       tr.append(
-        tk, el("td", { class: "l" }, chip), el("td", {}, qty),
+        tk, el("td", { class: "l" }, chip), el("td", { class: "num qtd", id: "qty-" + f.id, text: N0.format(c.C) }),
         numTd(c.D, BRL), numTd(c.E, N3), numTd(c.F, BRL), numTd(c.G, PCT, corDyM), numTd(c.H, PCT, corDyA),
         numTd(pvp, N2, corPvp),
         numTd(c.I, BRL), numTd(c.J, N0), magicoTd(c.C - c.J), numTd(c.L, N0), numTd(c.M, N0, c.M <= 0 ? "pos" : ""),
@@ -478,18 +474,137 @@ Termine com "Fontes: ...".`;
   $("btnApagarGH").addEventListener("click", () => { const c = window.GH.config(); gravar("fiis.github", { dono: c.dono, repo: c.repo }); $("ghToken").value = ""; $("ghStatus").textContent = "Token apagado deste navegador."; });
   $("btnParar").addEventListener("click", () => ctl && ctl.abort());
 
+  /* ---------- card "Adicionar FII": compra soma, venda subtrai, FII novo entra na tabela ---------- */
+  const TIPOS_VALIDOS = ["TIJOLO", "PAPEL", "FOF", "FIAGRO", "ENERGIA", "HÍBRIDO"];
+  const SEG_TIJOLO = /log[ií]stica|escrit[oó]rio|lajes|shopping|residencial|hospital|varejo|hotel|agências|educacional/i;
+  const sem = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
+
+  /* Tipo de um código: carteira > lista conhecida (js/lista-fiis.js) > segmento do Fundamentus. */
+  function tipoDe(tk, seg) {
+    const b = carteira.find(f => f.id === tk); if (b && TIPOS_VALIDOS.includes(b.tipo)) return { tipo: b.tipo, origem: "carteira" };
+    const k = (window.LISTA_FIIS || {})[tk]; if (k) return { tipo: k.tipo, origem: "lista" };
+    if (seg) {
+      if (/t[ií]tulos/i.test(seg)) return { tipo: "PAPEL", origem: "segmento" };
+      if (/h[ií]brido/i.test(seg)) return { tipo: "HÍBRIDO", origem: "segmento" };
+      if (SEG_TIJOLO.test(seg)) return { tipo: "TIJOLO", origem: "segmento" };
+    }
+    return null;
+  }
+
+  /* Lista para o autocompletar: todos os FIIs do ranking (B3, via Fundamentus) + Fiagros conhecidos + carteira. */
+  function montarListaAc() {
+    const mapa = new Map();
+    const add = (tk, nome, seg) => {
+      if (!/^[A-Z]{4}1[1-3]$/.test(tk)) return;
+      const o = mapa.get(tk) || { tk, nome: "", seg: "" };
+      if (nome && !o.nome) o.nome = nome; if (seg && !o.seg) o.seg = seg;
+      mapa.set(tk, o);
+    };
+    const temRanking = (mercado.ranking || []).length > 0;
+    const noRanking = new Set((mercado.ranking || []).map(r => r.ticker));
+    for (const r of mercado.ranking || []) add(r.ticker, "", r.segmento);
+    for (const [tk, k] of Object.entries(window.LISTA_FIIS || {})) {
+      if (!temRanking || noRanking.has(tk) || k.tipo === "FIAGRO") add(tk, k.nome, "");
+      else if (mapa.has(tk)) add(tk, k.nome, "");
+    }
+    for (const f of carteira) add(f.id, "", (mercado.fiis[f.id] || {}).segmento);
+    listaAc = [...mapa.values()].map(o => ({ ...o, busca: sem(o.tk + " " + o.nome + " " + o.seg) }));
+    listaAc.sort((x, y) => x.tk.localeCompare(y.tk));
+  }
+
+  const acIn = $("novoTicker"), acUl = $("acLista");
+  let acItens = [], acAtivo = -1;
+  function acFechar() { acUl.hidden = true; acIn.setAttribute("aria-expanded", "false"); acIn.removeAttribute("aria-activedescendant"); acAtivo = -1; }
+  function acMarcar(i) {
+    acAtivo = i;
+    [...acUl.children].forEach((li, j) => li.setAttribute("aria-selected", j === i ? "true" : "false"));
+    if (i >= 0 && acUl.children[i]) { acIn.setAttribute("aria-activedescendant", acUl.children[i].id); acUl.children[i].scrollIntoView({ block: "nearest" }); }
+    else acIn.removeAttribute("aria-activedescendant");
+  }
+  function acAbrir() {
+    if (!listaAc) montarListaAc();
+    const q = sem(acIn.value.trim());
+    if (!q) { acFechar(); return; }
+    const pont = (o) => o.tk.startsWith(q) ? 0 : o.tk.includes(q) ? 1 : sem(o.nome).split(/\s+/).some(w => w.startsWith(q)) ? 2 : 3;
+    acItens = listaAc.filter(o => o.busca.includes(q)).sort((a, b) => pont(a) - pont(b) || a.tk.localeCompare(b.tk)).slice(0, 12);
+    acUl.textContent = "";
+    if (!acItens.length) {
+      acUl.append(el("li", { class: "ac-vazio", role: "option", "aria-disabled": "true", text: "Nenhum FII encontrado com \"" + acIn.value.trim() + "\"" }));
+    }
+    acItens.forEach((o, i) => {
+      const t = tipoDe(o.tk, o.seg);
+      const b = carteira.find(f => f.id === o.tk);
+      const li = el("li", { id: "ac-" + i, role: "option", "aria-selected": "false" },
+        el("b", { class: "num", text: o.tk }),
+        el("span", { class: "ac-nome", text: [o.nome, o.seg].filter(Boolean).join(" · ") }),
+        t ? (() => { const c = el("span", { class: "chip tipo", text: t.tipo }); c.style.color = corTipo(t.tipo); return c; })() : null,
+        b ? el("span", { class: "ac-tem", text: "tenho " + N0.format(b.qtd || 0) }) : null);
+      li.addEventListener("mousedown", (ev) => { ev.preventDefault(); acEscolher(o); });
+      acUl.append(li);
+    });
+    acUl.hidden = false; acIn.setAttribute("aria-expanded", "true");
+    acMarcar(acItens.length ? 0 : -1);
+  }
+  function acEscolher(o) {
+    acIn.value = o.tk; acFechar(); preencherTipo(); $("novaQtd").focus(); $("novaQtd").select();
+  }
+  /* Preenche o tipo e mostra quantas cotas já tem do código digitado. */
+  function preencherTipo() {
+    const tk = acIn.value.trim().toUpperCase();
+    const info = $("addInfo"), sel = $("novoTipo");
+    const b = carteira.find(f => f.id === tk);
+    sel.disabled = !!b;
+    if (!/^[A-Z]{4}1[1-3]$/.test(tk)) { info.textContent = ""; return; }
+    if (!listaAc) montarListaAc();
+    const o = listaAc.find(x => x.tk === tk);
+    const t = tipoDe(tk, o && o.seg);
+    if (t) sel.value = t.tipo;
+    if (b) info.textContent = tk + " já está na carteira com " + N0.format(b.qtd || 0) + " cotas. A quantidade será somada (ou subtraída, se for venda).";
+    else if (!o) info.textContent = tk + " não está na lista de FIIs negociados que o sistema conhece. Confira o código e escolha o tipo.";
+    else if (t && t.origem === "segmento") info.textContent = tk + " é novo na carteira. Tipo sugerido pelo segmento (" + o.seg + "); confira antes de adicionar.";
+    else if (t) info.textContent = tk + " é novo na carteira e será adicionado como " + t.tipo + ".";
+    else info.textContent = tk + " é novo na carteira. Não sei o tipo dele" + (o.seg ? " (segmento: " + o.seg + ")" : "") + "; escolha no campo Tipo.";
+  }
+  acIn.addEventListener("input", () => { acAbrir(); preencherTipo(); });
+  acIn.addEventListener("focus", () => { if (acIn.value.trim()) acAbrir(); });
+  acIn.addEventListener("blur", () => { acFechar(); acIn.value = acIn.value.trim().toUpperCase(); preencherTipo(); });
+  acIn.addEventListener("keydown", (ev) => {
+    if (acUl.hidden) { if (ev.key === "ArrowDown") { acAbrir(); ev.preventDefault(); } return; }
+    if (ev.key === "ArrowDown") { ev.preventDefault(); if (acItens.length) acMarcar((acAtivo + 1) % acItens.length); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); if (acItens.length) acMarcar((acAtivo - 1 + acItens.length) % acItens.length); }
+    else if (ev.key === "Enter" && acAtivo >= 0 && acItens[acAtivo]) { ev.preventDefault(); acEscolher(acItens[acAtivo]); }
+    else if (ev.key === "Tab" && acAtivo >= 0 && acItens[acAtivo] && acIn.value.trim().toUpperCase() !== acItens[acAtivo].tk) { acEscolher(acItens[acAtivo]); }
+    else if (ev.key === "Escape") { ev.preventDefault(); acFechar(); }
+  });
+  $("novaOp").addEventListener("change", () => { $("btnAdd").textContent = $("novaOp").value === "venda" ? "Subtrair" : "Adicionar"; });
+
   $("addForm").addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const t = $("novoTicker").value.trim().toUpperCase();
-    if (!/^[A-Z]{4}1[1-3]$/.test(t)) { $("addStatus").textContent = "Use o código do fundo, por exemplo HGLG11."; return; }
-    if (carteira.some(f => f.id === t)) { $("addStatus").textContent = t + " já está na carteira."; return; }
-    const r = (mercado.ranking || []).find(x => x.ticker === t);
-    carteira.push({ id: t, tipo: $("novoTipo").value, qtd: Math.max(0, Math.round(+$("novaQtd").value || 0)), cotacao: r ? r.cotacao : 0, dividendo: r && r.dy12m && r.cotacao ? +(r.dy12m * r.cotacao / 1200).toFixed(3) : 0 });
-    salvarCarteira(); render();
-    $("addStatus").textContent = t + " adicionado.";
-    const d = $("addDica"); d.hidden = false;
-    d.textContent = "Para a cotação de " + t + " ser atualizada todo dia, copie a lista em Configurações e cole no arquivo dados/tickers.json do seu repositório.";
-    $("novoTicker").value = ""; $("novaQtd").value = "0";
+    const info = $("addInfo");
+    const t = acIn.value.trim().toUpperCase();
+    const n = Math.round(+$("novaQtd").value || 0);
+    const venda = $("novaOp").value === "venda";
+    if (!/^[A-Z]{4}1[1-3]$/.test(t)) { info.textContent = "Use o código do fundo, por exemplo HGLG11."; acIn.focus(); return; }
+    if (n < 1) { info.textContent = "Informe uma quantidade de pelo menos 1 cota."; $("novaQtd").focus(); return; }
+    const b = carteira.find(f => f.id === t);
+    if (b) {
+      const antes = b.qtd || 0;
+      if (venda && n > antes) { info.textContent = "Você tem só " + N0.format(antes) + " cotas de " + t + "."; return; }
+      b.qtd = venda ? antes - n : antes + n;
+      salvarCarteira(); linhaSel = t; render();
+      info.textContent = t + ": " + (venda ? "−" : "+") + N0.format(n) + " cotas (de " + N0.format(antes) + " para " + N0.format(b.qtd) + ")." + (b.qtd === 0 ? " Para tirar o fundo da tabela, use Remover na linha dele." : "");
+    } else {
+      if (venda) { info.textContent = t + " não está na carteira, então não há cotas para subtrair."; return; }
+      const r = (mercado.ranking || []).find(x => x.ticker === t);
+      carteira.push({ id: t, tipo: $("novoTipo").value, qtd: n, cotacao: r ? r.cotacao : 0, dividendo: r && r.dy12m && r.cotacao ? +(r.dy12m * r.cotacao / 1200).toFixed(3) : 0 });
+      salvarCarteira(); linhaSel = t; render();
+      info.textContent = t + " adicionado à carteira com " + N0.format(n) + " cotas.";
+      const d = $("addDica"); d.hidden = false;
+      d.textContent = "Para a cotação de " + t + " ser atualizada todo dia, copie a lista em Configurações e cole no arquivo dados/tickers.json do seu repositório.";
+    }
+    const linha = document.querySelector('#tbody tr[data-id="' + t + '"]');
+    if (linha) { linha.scrollIntoView({ block: "nearest" }); linha.classList.add("flash"); setTimeout(() => linha.classList.remove("flash"), 1600); }
+    acIn.value = ""; $("novaQtd").value = "1"; $("novoTipo").disabled = false; acIn.focus();
   });
 
   const ia = window.IA.config();

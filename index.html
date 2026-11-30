@@ -49,6 +49,25 @@
     </div>
   </section>
 
+  <section class="panel" id="addPanel">
+    <h2>Adicionar FII</h2>
+    <p class="muted small" style="margin:4px 0 0">Registre aqui cada compra. Se o FII já está na carteira, as cotas são somadas; se não está, ele entra na tabela. Use "Venda" para tirar cotas ou corrigir um lançamento.</p>
+    <form class="addform" id="addForm" style="margin-top:12px" autocomplete="off">
+      <label for="novoTicker">Código do FII
+        <span class="ac">
+          <input id="novoTicker" placeholder="Digite, ex.: hglg" maxlength="8" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acLista" spellcheck="false" autocapitalize="characters">
+          <ul class="ac-lista" id="acLista" role="listbox" aria-label="Sugestões de FIIs" hidden></ul>
+        </span>
+      </label>
+      <label for="novoTipo">Tipo<select id="novoTipo"><option>TIJOLO</option><option>PAPEL</option><option>FOF</option><option>FIAGRO</option><option>ENERGIA</option><option>HÍBRIDO</option></select></label>
+      <label for="novaOp">Operação<select id="novaOp"><option value="compra">Compra (somar)</option><option value="venda">Venda (subtrair)</option></select></label>
+      <label for="novaQtd">Quantidade<input id="novaQtd" type="number" min="1" step="1" value="1" class="num" style="width:110px" required></label>
+      <button type="submit" class="primary" id="btnAdd">Adicionar</button>
+    </form>
+    <p class="status" id="addInfo" style="margin:8px 0 0" aria-live="polite"></p>
+    <p class="muted small" id="addDica" hidden></p>
+  </section>
+
   <section>
     <div class="tabletools">
       <div class="filtro" id="filtroTipos">
@@ -87,7 +106,7 @@
         <tfoot id="tfoot"></tfoot>
       </table>
     </div>
-    <p class="muted small" style="margin:8px 0 0">Você só digita a quantidade (fica salva neste navegador). Cotação, dividendo e P/VP vêm de <code>dados/mercado.json</code>, atualizado todo dia útil pelo GitHub Actions. Nº mágico = cotas necessárias para os dividendos comprarem 1 cota nova por mês.</p>
+    <p class="muted small" style="margin:8px 0 0">A quantidade muda só pelo card "Adicionar FII" acima (fica salva neste navegador). Cotação, dividendo e P/VP vêm de <code>dados/mercado.json</code>, atualizado todo dia útil pelo GitHub Actions. Nº mágico = cotas necessárias para os dividendos comprarem 1 cota nova por mês.</p>
   </section>
 
   <section class="panel analysis" id="analisePanel" hidden>
@@ -104,18 +123,6 @@
       <span class="status" id="relStatus">Nenhum relatório gerado ainda.</span>
     </div>
     <div class="md" id="relTexto"><p class="muted">Clique em "Gerar relatório geral" para ver indicações de compra, manutenção ou venda dos seus FIIs e sugestões de FIIs novos.</p></div>
-  </section>
-
-  <section class="panel">
-    <h2>Adicionar FII</h2>
-    <form class="addform" id="addForm" style="margin-top:10px">
-      <label for="novoTicker">Código<input id="novoTicker" placeholder="HGLG11" maxlength="8" style="width:110px;text-transform:uppercase" required></label>
-      <label for="novoTipo">Tipo<select id="novoTipo"><option>TIJOLO</option><option>PAPEL</option><option>FOF</option><option>FIAGRO</option><option>ENERGIA</option><option>HÍBRIDO</option></select></label>
-      <label for="novaQtd">Quantidade<input id="novaQtd" type="number" min="0" step="1" value="0" style="width:100px"></label>
-      <button type="submit" class="primary">Adicionar</button>
-      <span class="status" id="addStatus"></span>
-    </form>
-    <p class="muted small" id="addDica" hidden></p>
   </section>
 
   <details class="panel" id="config">
@@ -169,6 +176,7 @@
 </div>
 
 <script src="js/util.js"></script>
+<script src="js/lista-fiis.js"></script>
 <script src="js/regras.js"></script>
 <script src="js/ia.js"></script>
 <script src="js/github.js"></script>
