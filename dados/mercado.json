@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-15T22:23:55+00:00",
+ "atualizadoEm": "2026-12-15T22:25:48+00:00",
  "fiis": {
   "RZAG11": {
    "cotacao": 7.52,
@@ -12,7 +12,7 @@
    "cotistas": 87687.0,
    "segmento": "Títulos e Val. Mob.",
    "fonte": "https://statusinvest.com.br/fiagros/rzag11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "DCRA11": {
    "cotacao": 5.58,
@@ -25,7 +25,7 @@
    "cotistas": 13611.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fiagros/dcra11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "AGRX11": {
    "cotacao": 7.47,
@@ -38,7 +38,7 @@
    "cotistas": 19437.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fiagros/agrx11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "VGIA11": {
    "cotacao": 8.05,
@@ -51,7 +51,7 @@
    "cotistas": 172517.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fiagros/vgia11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "MCRE11": {
    "cotacao": 6.62,
@@ -64,7 +64,7 @@
    "cotistas": 89698.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/mcre11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "VGIR11": {
    "cotacao": 7.76,
@@ -77,7 +77,7 @@
    "cotistas": 300676.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/vgir11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "FGAA11": {
    "cotacao": 7.87,
@@ -90,7 +90,7 @@
    "cotistas": 48922.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fiagros/fgaa11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "XPCA11": {
    "cotacao": 6.31,
@@ -103,7 +103,7 @@
    "cotistas": 90653.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fiagros/xpca11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "SNEL11": {
    "cotacao": 6.64,
@@ -116,7 +116,7 @@
    "cotistas": 163299.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/snel11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "RURA11": {
    "cotacao": 7.23,
@@ -129,7 +129,7 @@
    "cotistas": 112101.0,
    "segmento": "Títulos e Val. Mob.",
    "fonte": "https://statusinvest.com.br/fiagros/rura11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "MANA11": {
    "cotacao": 7.93,
@@ -142,7 +142,7 @@
    "cotistas": 37791.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/mana11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "SNAG11": {
    "cotacao": 9.44,
@@ -155,7 +155,7 @@
    "cotistas": 149461.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fiagros/snag11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "BTHF11": {
    "cotacao": 7.87,
@@ -168,7 +168,7 @@
    "cotistas": 306287.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/bthf11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "RBRX11": {
    "cotacao": 6.04,
@@ -181,7 +181,7 @@
    "cotistas": 124022.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/rbrx11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "GGRC11": {
    "cotacao": 8.03,
@@ -194,7 +194,7 @@
    "cotistas": 440043.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/ggrc11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "KISU11": {
    "cotacao": 6.2,
@@ -207,7 +207,7 @@
    "cotistas": 0.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/kisu11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "MXRF11": {
    "cotacao": 8.55,
@@ -220,7 +220,7 @@
    "cotistas": 1617116.0,
    "segmento": "Logística",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/mxrf11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "BTCI11": {
    "cotacao": 7.63,
@@ -233,7 +233,7 @@
    "cotistas": 213979.0,
    "segmento": "Outros",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/btci11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "GARE11": {
    "cotacao": 7.75,
@@ -246,7 +246,7 @@
    "cotistas": 572392.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/gare11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   },
   "KNSC11": {
    "cotacao": 7.99,
@@ -259,7 +259,7 @@
    "cotistas": 274728.0,
    "segmento": "Multicategoria",
    "fonte": "https://statusinvest.com.br/fundos-imobiliarios/knsc11 + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-15T22:23:55+00:00"
+   "atualizadoEm": "2026-12-15T22:25:48+00:00"
   }
  },
  "ranking": [
@@ -7804,6 +7804,8 @@
    "vacancia": 0.0
   }
  ],
- "erros": {},
+ "erros": {
+  "_ranking": "falha ao baixar https://www.fundamentus.com.br/fii_resultado.php: <urlopen error timed out>"
+ },
  "rankingAtualizadoEm": "2026-12-15T22:23:55+00:00"
 }
