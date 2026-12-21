@@ -157,7 +157,7 @@
     </div>
 
     <h3 style="margin-top:22px;font-size:1rem">Lista de FIIs para a atualização automática</h3>
-    <p class="muted small" style="max-width:75ch">O GitHub Actions só busca os FIIs listados em <code>dados/tickers.json</code>. Quando adicionar ou remover um FII, copie o texto abaixo e cole nesse arquivo no seu repositório.</p>
+    <p class="muted small" style="max-width:75ch">Com o token do GitHub salvo, todo FII que você adiciona entra sozinho na atualização diária e você não precisa mexer nesta lista. Só os códigos e tipos são enviados, nunca as quantidades. Se preferir não usar o token, copie o texto abaixo e cole no arquivo <code>dados/tickers.json</code> do repositório.</p>
     <textarea id="tickersJson" readonly aria-label="Conteúdo para dados/tickers.json"></textarea>
     <div class="toolbar"><button type="button" id="btnCopiarTickers">Copiar</button><span class="status" id="copiarStatus"></span></div>
 

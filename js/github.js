@@ -52,12 +52,13 @@
 
   const ROTULO = { queued: "na fila", waiting: "aguardando", pending: "aguardando", requested: "na fila", in_progress: "em andamento" };
 
-  /* Dispara o workflow e espera ele terminar. onStatus recebe textos para mostrar na tela.
+  /* Dispara o workflow e espera ele terminar. fiis ("SNME11:FOF,...") são os códigos da
+     carteira, sem quantidades; o robô inclui na lista dele os que faltam. onStatus recebe textos para mostrar na tela.
      Resolve com {conclusao, url}. */
-  async function atualizarAgora({ onStatus, signal } = {}) {
+  async function atualizarAgora({ fiis = "", onStatus, signal } = {}) {
     const inicio = Date.now() - 5000;
     onStatus("Pedindo ao GitHub para buscar os dados…");
-    await api(`/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" }, signal });
+    await api(`/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { fiis } }), headers: { "Content-Type": "application/json" }, signal });
 
     let run = null;
     const limite = Date.now() + 20 * 60 * 1000;

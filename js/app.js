@@ -24,16 +24,27 @@
   let relatorio = ler("fiis.relatorio", null);
   let mercado = { fiis: {}, ranking: [], erros: {} };
   let ocupado = false, ctl = null;
+  let novoNaEspera = false; /* FII adicionado enquanto algo rodava: atualiza logo em seguida */
   let linhaSel = null;
   let listaAc = null; /* sugestões do autocompletar; refeita quando carteira ou mercado mudam */
 
   const salvarCarteira = () => { if (!gravar("fiis.carteira", carteira)) setStatus("Não foi possível salvar neste navegador (modo anônimo?)."); };
   const setStatus = (t) => { $("status").textContent = t; };
 
+  /* FII que o robô ainda não acompanha: usa a linha do ranking do Fundamentus, que tem
+     cotação e P/VP mas não o último dividendo. Zero ali quer dizer "sem dado". */
+  function dadosDoRanking(id) {
+    const r = mercado.ranking.find(x => x.ticker === id);
+    if (!r || !(r.cotacao > 0)) return null;
+    return { ...r, pvp: r.pvp > 0 ? r.pvp : null, dy12m: r.dy12m > 0 ? r.dy12m : null, atualizadoEm: mercado.rankingAtualizadoEm };
+  }
+  /* FIIs da carteira que o robô ainda não acompanha. */
+  const foraDoRobo = () => carteira.filter(f => !mercado.fiis[f.id]).map(f => f.id);
+
   /* Junta a carteira com os dados de mercado mais recentes. */
   function fiisAtuais() {
     return carteira.map(b => {
-      const m = mercado.fiis[b.id];
+      const m = mercado.fiis[b.id] || dadosDoRanking(b.id);
       const f = { ...b, extra: {}, atualizadoEm: null };
       if (m) {
         if (m.cotacao > 0) f.cotacao = m.cotacao;
@@ -290,7 +301,9 @@
       } else {
         aviso.hidden = true;
         const falhas = Object.keys(mercado.erros).filter(k => k !== "_ranking" && carteira.some(f => f.id === k));
-        setStatus("Dados de mercado de " + fmtData(j.atualizadoEm) + (falhas.length ? ` · ${falhas.length} FII(s) não atualizados: ${falhas.join(", ")}` : ""));
+        const novos = foraDoRobo().filter(id => !falhas.includes(id));
+        setStatus("Dados de mercado de " + fmtData(j.atualizadoEm) + (falhas.length ? ` · ${falhas.length} FII(s) não atualizados: ${falhas.join(", ")}` : "")
+          + (novos.length ? ` · Clique em "Atualizar dados agora" para incluir na atualização diária: ${novos.join(", ")}` : ""));
       }
     } catch (e) {
       aviso.hidden = false;
@@ -356,7 +369,7 @@ Termine com "Fontes: ..." listando os sites consultados.`;
     } catch (e) {
       renderMd(out, base.texto);
       st.textContent = window.IA.explicarErro(e) + " Mostrando a análise por regras.";
-    } finally { ocupado = false; ctl = null; render(); }
+    } finally { ocupado = false; ctl = null; render(); if (novoNaEspera) atualizarAgora(); }
   }
 
   /* ---------- relatório geral ---------- */
@@ -413,7 +426,7 @@ Termine com "Fontes: ...".`;
       relatorio = { texto: base.texto, em: new Date().toISOString(), modo: "regras" };
       gravar("fiis.relatorio", relatorio); mostrarRelatorio();
       st.textContent = window.IA.explicarErro(e) + " Mostrando o relatório por regras.";
-    } finally { ocupado = false; ctl = null; render(); }
+    } finally { ocupado = false; ctl = null; render(); if (novoNaEspera) atualizarAgora(); }
   }
 
   /* ---------- eventos ---------- */
@@ -438,8 +451,10 @@ Termine com "Fontes: ...".`;
     ocupado = true; ctl = new AbortController(); render();
     barraInicio(150000);
     let sucesso = false;
+    novoNaEspera = false;
+    const fiis = carteira.map(f => f.id + ":" + f.tipo).join(",");
     try {
-      const r = await window.GH.atualizarAgora({ signal: ctl.signal, onStatus: setStatus });
+      const r = await window.GH.atualizarAgora({ fiis, signal: ctl.signal, onStatus: setStatus });
       if (r.conclusao === "success") {
         setStatus("Atualização concluída. Carregando os dados novos…");
         let j = null;
@@ -460,6 +475,7 @@ Termine com "Fontes: ...".`;
       ocupado = false; ctl = null; barraFim(); render();
       if (!sucesso) mostrarAviso("A atualização não terminou. Veja a mensagem no topo da página.", true);
     }
+    if (sucesso && novoNaEspera) atualizarAgora();
   }
   $("btnAtualizarAgora").addEventListener("click", atualizarAgora);
 
@@ -600,7 +616,12 @@ Termine com "Fontes: ...".`;
       salvarCarteira(); linhaSel = t; render();
       info.textContent = t + " adicionado à carteira com " + N0.format(n) + " cotas.";
       const d = $("addDica"); d.hidden = false;
-      d.textContent = "Para a cotação de " + t + " ser atualizada todo dia, copie a lista em Configurações e cole no arquivo dados/tickers.json do seu repositório.";
+      if (mercado.fiis[t]) d.hidden = true;
+      else if (!window.GH.temToken()) d.textContent = "Para " + t + " entrar na atualização diária, cole o token do GitHub em Configurações e clique em \"Atualizar dados agora\" uma vez.";
+      else {
+        d.textContent = "Incluindo " + t + " na atualização diária. Os dados completos aparecem em alguns minutos.";
+        if (ocupado) novoNaEspera = true; else atualizarAgora();
+      }
     }
     const linha = document.querySelector('#tbody tr[data-id="' + t + '"]');
     if (linha) { linha.scrollIntoView({ block: "nearest" }); linha.classList.add("flash"); setTimeout(() => linha.classList.remove("flash"), 1600); }
