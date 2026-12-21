@@ -20,6 +20,12 @@
   let cfg = ler("fiis.cfg", { meta: 100, meses: 12 });
   /* versões antigas guardavam o período em anos */
   if (!Number.isFinite(+cfg.meses) || +cfg.meses < 1) { cfg = { meta: +cfg.meta || 100, meses: Math.max(1, Math.round((+cfg.anos || 1) * 12)) }; gravar("fiis.cfg", cfg); }
+  /* O tipo MULTIESTRATÉGIA não existia: quem já tinha o SNME11 salvo com outro tipo é convertido uma única vez. */
+  const aplicarMultiestrategia = (lista) => { for (const f of lista) if (f.id === "SNME11") f.tipo = "MULTIESTRATÉGIA"; };
+  if (!ler("fiis.multiestrategia", false)) {
+    aplicarMultiestrategia(carteira);
+    if (gravar("fiis.carteira", carteira)) gravar("fiis.multiestrategia", true);
+  }
   let analises = ler("fiis.analises", {});
   let relatorio = ler("fiis.relatorio", null);
   let mercado = { fiis: {}, ranking: [], erros: {} };
@@ -65,7 +71,7 @@
 
   function numTd(v, fmt, cls) { return el("td", { class: "num " + (cls || ""), text: Number.isFinite(v) ? fmt.format(v) : "–" }); }
 
-  const TIPOS_ORDEM = ["FIAGRO", "PAPEL", "TIJOLO", "FOF", "ENERGIA", "HÍBRIDO"];
+  const TIPOS_ORDEM = ["FIAGRO", "PAPEL", "TIJOLO", "FOF", "ENERGIA", "HÍBRIDO", "MULTIESTRATÉGIA"];
   let ordem = ler("fiis.ordem", null);          // {chave, dir: 1 | -1}
   let filtroTipos = null;                       // null = todos; senão Set de tipos (sempre abre com todos)
 
@@ -491,7 +497,7 @@ Termine com "Fontes: ...".`;
   $("btnParar").addEventListener("click", () => ctl && ctl.abort());
 
   /* ---------- card "Adicionar FII": compra soma, venda subtrai, FII novo entra na tabela ---------- */
-  const TIPOS_VALIDOS = ["TIJOLO", "PAPEL", "FOF", "FIAGRO", "ENERGIA", "HÍBRIDO"];
+  const TIPOS_VALIDOS = ["TIJOLO", "PAPEL", "FOF", "FIAGRO", "ENERGIA", "HÍBRIDO", "MULTIESTRATÉGIA"];
   const SEG_TIJOLO = /log[ií]stica|escrit[oó]rio|lajes|shopping|residencial|hospital|varejo|hotel|agências|educacional/i;
   const sem = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
 
@@ -645,7 +651,7 @@ Termine com "Fontes: ...".`;
   });
 
   $("btnExportar").addEventListener("click", () => {
-    const dados = { versao: 1, exportadoEm: new Date().toISOString(), carteira, cfg, analises, relatorio };
+    const dados = { versao: 2, exportadoEm: new Date().toISOString(), carteira, cfg, analises, relatorio };
     const blob = new Blob([JSON.stringify(dados, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "carteira-fiis-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -658,6 +664,7 @@ Termine com "Fontes: ...".`;
       const j = JSON.parse(await arq.text());
       if (!Array.isArray(j.carteira)) throw new Error("arquivo sem carteira");
       carteira = j.carteira.filter(f => f && /^[A-Z]{4}1[1-3]$/.test(f.id)).map(f => ({ id: f.id, tipo: String(f.tipo || "OUTRO"), qtd: Math.max(0, +f.qtd || 0), cotacao: +f.cotacao || 0, dividendo: +f.dividendo || 0 }));
+      if (!(j.versao >= 2)) aplicarMultiestrategia(carteira); /* backup anterior ao tipo MULTIESTRATÉGIA */
       if (j.cfg) cfg = { meta: +j.cfg.meta || 100, meses: +j.cfg.meses || Math.max(1, Math.round((+j.cfg.anos || 1) * 12)) };
       analises = j.analises && typeof j.analises === "object" ? j.analises : {};
       relatorio = j.relatorio || null;

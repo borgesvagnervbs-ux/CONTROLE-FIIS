@@ -36,7 +36,7 @@ HEADERS = {
     "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
 }
 
-TIPOS = {"TIJOLO", "PAPEL", "FOF", "FIAGRO", "ENERGIA", "HÍBRIDO"}
+TIPOS = {"TIJOLO", "PAPEL", "FOF", "FIAGRO", "ENERGIA", "HÍBRIDO", "MULTIESTRATÉGIA"}
 MAX_NOVOS = 60  # limite por execução, para caber no tempo do workflow
 
 NUM = r"(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?)"
