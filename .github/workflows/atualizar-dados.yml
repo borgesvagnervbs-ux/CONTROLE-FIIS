@@ -27,7 +27,7 @@ jobs:
     # no push (quando você edita o site) só publica; os dados são buscados no horário ou manualmente
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       # sempre a main atual: uma execução que ficou na fila não pode partir de uma lista antiga
       - uses: actions/checkout@v4
@@ -52,7 +52,14 @@ jobs:
             echo "Nada mudou."
           else
             git commit -m "Atualiza dados dos FIIs ($(date -u +%Y-%m-%d))"
-            git push
+            # se algo foi publicado na main durante a busca, põe os dados por cima e tenta de novo
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            echo "Não foi possível salvar os dados na main." >&2
+            exit 1
           fi
 
   publicar:

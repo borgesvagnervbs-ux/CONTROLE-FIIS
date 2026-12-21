@@ -30,7 +30,7 @@ Por que assim: um site estático não consegue ler o Status Invest direto do nav
    - Pelo terminal: `git init`, `git add .`, `git commit -m "Carteira de FIIs"`, `git branch -M main`, `git remote add origin https://github.com/SEU_USUARIO/carteira-fiis.git`, `git push -u origin main`.
 3. **Ative o GitHub Pages:** Settings → Pages → em "Source" escolha **GitHub Actions**.
 4. **Dê permissão de escrita ao robô:** Settings → Actions → General → "Workflow permissions" → **Read and write permissions** → Save.
-5. **Rode a primeira atualização:** aba Actions → "Atualizar dados dos FIIs e publicar o site" → **Run workflow**. Leva de 2 a 5 minutos.
+5. **Rode a primeira atualização:** aba Actions → "Atualizar dados dos FIIs e publicar o site" → **Run workflow**. Leva cerca de 10 minutos.
 6. **Abra o site** no endereço que aparece em Settings → Pages, algo como `https://SEU_USUARIO.github.io/carteira-fiis/`.
 
 Depois disso, os dados se atualizam sozinhos de segunda a sexta às 18:30 (horário de Brasília). Para atualizar em outro horário, use o botão "Atualizar dados agora" (veja abaixo) ou repita o passo 5.
@@ -44,7 +44,7 @@ Depois disso, os dados se atualizam sozinhos de segunda a sexta às 18:30 (horá
 
 ## Botão "Atualizar dados agora" (sem abrir o GitHub)
 
-Além da atualização automática de segunda a sexta às 18:30, o botão **Atualizar dados agora** no topo do site pede ao GitHub para buscar os dados na hora, mostra o andamento e carrega os valores novos quando termina (de 2 a 5 minutos). Ele também envia os códigos e tipos dos FIIs da sua carteira (nunca as quantidades), para o robô incluir os que faltam em `dados/tickers.json`.
+Além da atualização automática de segunda a sexta às 18:30, o botão **Atualizar dados agora** no topo do site pede ao GitHub para buscar os dados na hora, mostra o andamento e carrega os valores novos quando termina (cerca de 10 minutos, um pouco mais com mais FIIs). Ele também envia os códigos e tipos dos FIIs da sua carteira (nunca as quantidades), para o robô incluir os que faltam em `dados/tickers.json`.
 
 Para o botão funcionar, ele precisa de um token do GitHub. Faça uma vez em cada navegador onde for usar:
 

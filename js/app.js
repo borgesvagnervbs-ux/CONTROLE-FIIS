@@ -455,7 +455,7 @@ Termine com "Fontes: ...".`;
       return;
     }
     ocupado = true; ctl = new AbortController(); render();
-    barraInicio(150000);
+    barraInicio(240000);
     let sucesso = false;
     novoNaEspera = false;
     const fiis = carteira.map(f => f.id + ":" + f.tipo).join(",");
@@ -476,7 +476,7 @@ Termine com "Fontes: ...".`;
         setStatus("Os dados não foram atualizados.");
       }
     } catch (e) {
-      setStatus(e && e.name === "AbortError" ? "Acompanhamento interrompido. A atualização continua rodando no GitHub; clique em Recarregar dados daqui a alguns minutos." : window.GH.explicarErro(e));
+      setStatus(e && e.name === "AbortError" ? "Acompanhamento interrompido. A atualização continua rodando no GitHub; clique em Recarregar dados daqui a uns 10 minutos." : window.GH.explicarErro(e));
     } finally {
       ocupado = false; ctl = null; barraFim(); render();
       if (!sucesso) mostrarAviso("A atualização não terminou. Veja a mensagem no topo da página.", true);
@@ -625,7 +625,7 @@ Termine com "Fontes: ...".`;
       if (mercado.fiis[t]) d.hidden = true;
       else if (!window.GH.temToken()) d.textContent = "Para " + t + " entrar na atualização diária, cole o token do GitHub em Configurações e clique em \"Atualizar dados agora\" uma vez.";
       else {
-        d.textContent = "Incluindo " + t + " na atualização diária. Os dados completos aparecem em alguns minutos.";
+        d.textContent = "Incluindo " + t + " na atualização diária. Os dados completos aparecem em cerca de 10 minutos.";
         if (ocupado) novoNaEspera = true; else atualizarAgora();
       }
     }

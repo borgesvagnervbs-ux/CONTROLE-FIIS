@@ -61,7 +61,7 @@
     await api(`/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { fiis } }), headers: { "Content-Type": "application/json" }, signal });
 
     let run = null;
-    const limite = Date.now() + 20 * 60 * 1000;
+    const limite = Date.now() + 40 * 60 * 1000;
     while (Date.now() < limite) {
       await esperar(run ? 10000 : 4000, signal);
       const r = await api(`/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&branch=main&per_page=5`, { signal });
@@ -70,7 +70,7 @@
       if (!run) { onStatus("Esperando o GitHub iniciar a atualização…"); continue; }
       if (run.status === "completed") return { conclusao: run.conclusion, url: run.html_url };
       const min = Math.max(0, Math.round((Date.now() - new Date(run.created_at).getTime()) / 60000));
-      onStatus(`Atualização ${ROTULO[run.status] || run.status} no GitHub (${min} min). Costuma levar de 2 a 5 minutos.`);
+      onStatus(`Atualização ${ROTULO[run.status] || run.status} no GitHub (${min} min). Costuma levar cerca de 10 minutos.`);
     }
     return { conclusao: "timeout", url: run && run.html_url };
   }
