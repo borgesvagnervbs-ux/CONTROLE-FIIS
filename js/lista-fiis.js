@@ -39,7 +39,8 @@
       EGAF11: "Ecoagro", GCRA11: "Galapagos Crédito Agro", JGPX11: "JGP Crédito Fiagro", VCRA11: "Vectis Crédito Agro", OIAG11: "", HGAG11: "",
       NCRA11: "", AAZQ11: "AZ Quest Agro", PLCA11: ""
     },
-    ENERGIA: { SNEL11: "Suno Energias Limpas" }
+    ENERGIA: { SNEL11: "Suno Energias Limpas" },
+    "MULTIESTRATÉGIA": { SNME11: "Suno Multiestratégia" }
   };
   const out = {};
   for (const [tipo, fundos] of Object.entries(L)) for (const [tk, nome] of Object.entries(fundos)) out[tk] = { tipo, nome };

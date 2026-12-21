@@ -3,7 +3,7 @@
   "use strict";
   const { BRL, N2, N0, PCT } = window.U;
 
-  const DY_REF = { PAPEL: 12.5, TIJOLO: 9.5, FOF: 11, FIAGRO: 14, ENERGIA: 13, "HÍBRIDO": 10 };
+  const DY_REF = { PAPEL: 12.5, TIJOLO: 9.5, FOF: 11, FIAGRO: 14, ENERGIA: 13, "HÍBRIDO": 10, "MULTIESTRATÉGIA": 11 };
   const ehPapelSeg = (s) => /t[íi]tulos|receb[íi]veis|papel/i.test(s || "");
 
   function mediana(a) { const v = a.filter(Number.isFinite).sort((x, y) => x - y); if (!v.length) return null; const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; }

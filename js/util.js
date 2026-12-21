@@ -65,7 +65,7 @@
     return { C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S };
   };
 
-  U.TIPO_COR = { FIAGRO: "--fiagro", PAPEL: "--papel", TIJOLO: "--tijolo", FOF: "--fof", ENERGIA: "--energia" };
+  U.TIPO_COR = { FIAGRO: "--fiagro", PAPEL: "--papel", TIJOLO: "--tijolo", FOF: "--fof", ENERGIA: "--energia", "MULTIESTRATÉGIA": "--multi" };
   U.corTipo = (t) => `var(${U.TIPO_COR[t] || "--outro"})`;
 
   window.U = U;
