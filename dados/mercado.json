@@ -1,31 +1,31 @@
 {
- "atualizadoEm": "2026-12-21T20:59:20+00:00",
+ "atualizadoEm": "2026-12-21T21:15:34+00:00",
  "fiis": {
   "RZAG11": {
    "cotacao": 7.34,
    "pvp": 0.76,
    "liquidez": 1202050.0,
-   "dy12m": 20.18,
+   "dy12m": 20.31,
    "dividendo": 0.13,
    "vpCota": 9.66,
    "vacancia": 0.0,
    "cotistas": 87682.0,
    "segmento": "Títulos e Val. Mob.",
    "fonte": "https://investidor10.com.br/fiagros/rzag11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "DCRA11": {
    "cotacao": 5.28,
    "pvp": 0.54,
    "liquidez": 52050.0,
-   "dy12m": 20.85,
+   "dy12m": 21.32,
    "dividendo": 0.09,
    "vpCota": 9.78,
    "vacancia": 0.0,
    "cotistas": 13606.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiagros/dcra11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "AGRX11": {
    "cotacao": 7.27,
@@ -38,98 +38,98 @@
    "cotistas": 19252.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiagros/agrx11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "VGIA11": {
    "cotacao": 7.67,
    "pvp": 0.79,
    "liquidez": 1721480.0,
-   "dy12m": 20.28,
+   "dy12m": 20.36,
    "dividendo": 0.13,
    "vpCota": 9.71,
    "vacancia": 0.0,
    "cotistas": 172512.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiagros/vgia11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "MCRE11": {
    "cotacao": 6.55,
    "pvp": 0.67,
    "liquidez": 4121500.0,
-   "dy12m": 18.87,
+   "dy12m": 18.84,
    "dividendo": 0.1,
    "vpCota": 9.78,
    "vacancia": 11.63,
    "cotistas": 89693.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/mcre11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "VGIR11": {
    "cotacao": 7.59,
    "pvp": 0.8,
    "liquidez": 5966880.0,
-   "dy12m": 18.79,
+   "dy12m": 18.95,
    "dividendo": 0.1,
    "vpCota": 9.49,
    "vacancia": 0.0,
    "cotistas": 300671.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/vgir11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "FGAA11": {
    "cotacao": 7.83,
    "pvp": 0.83,
    "liquidez": 787071.0,
-   "dy12m": 17.28,
+   "dy12m": 17.31,
    "dividendo": 0.11,
    "vpCota": 9.43,
    "vacancia": 0.0,
    "cotistas": 48917.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiagros/fgaa11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "XPCA11": {
    "cotacao": 6.34,
    "pvp": 0.66,
    "liquidez": 591002.0,
-   "dy12m": 19.28,
+   "dy12m": 19.25,
    "dividendo": 0.09,
    "vpCota": 9.61,
    "vacancia": 0.0,
    "cotistas": 90648.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiagros/xpca11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "SNEL11": {
    "cotacao": 6.33,
    "pvp": 0.78,
    "liquidez": 21990600.0,
-   "dy12m": 18.72,
+   "dy12m": 19.45,
    "dividendo": 0.1,
    "vpCota": 8.12,
    "vacancia": 0.0,
    "cotistas": 173917.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiis/snel11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "RURA11": {
    "cotacao": 7.12,
    "pvp": 0.7,
    "liquidez": 2799790.0,
-   "dy12m": 18.29,
+   "dy12m": 18.35,
    "dividendo": 0.1,
    "vpCota": 10.17,
    "vacancia": 0.0,
    "cotistas": 110752.0,
    "segmento": "Títulos e Val. Mob.",
    "fonte": "https://investidor10.com.br/fiagros/rura11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "MANA11": {
    "cotacao": 7.96,
@@ -142,59 +142,59 @@
    "cotistas": 38048.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiis/mana11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "SNAG11": {
    "cotacao": 9.27,
    "pvp": 0.9,
    "liquidez": 2132170.0,
-   "dy12m": 16.83,
+   "dy12m": 16.88,
    "dividendo": 0.12,
    "vpCota": 10.3,
    "vacancia": 0.0,
    "cotistas": 150954.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiagros/snag11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "BTHF11": {
    "cotacao": 7.46,
    "pvp": 0.81,
    "liquidez": 4687930.0,
-   "dy12m": 15.83,
+   "dy12m": 15.78,
    "dividendo": 0.1,
    "vpCota": 9.21,
    "vacancia": 0.0,
    "cotistas": 306282.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiis/bthf11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "RBRX11": {
    "cotacao": 5.94,
    "pvp": 0.65,
    "liquidez": 2606950.0,
-   "dy12m": 17.07,
+   "dy12m": 16.99,
    "dividendo": 0.08,
    "vpCota": 9.14,
    "vacancia": 0.0,
    "cotistas": 124017.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/rbrx11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "GGRC11": {
    "cotacao": 8.02,
    "pvp": 0.71,
    "liquidez": 12789200.0,
-   "dy12m": 14.71,
+   "dy12m": 14.74,
    "dividendo": 0.1,
    "vpCota": 11.3,
    "vacancia": 0.39,
    "cotistas": 446956.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/ggrc11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "KISU11": {
    "cotacao": 6.2,
@@ -207,7 +207,7 @@
    "cotistas": 97698.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/kisu11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "MXRF11": {
    "cotacao": 8.44,
@@ -220,7 +220,7 @@
    "cotistas": 1636535.0,
    "segmento": "Logística",
    "fonte": "https://investidor10.com.br/fiis/mxrf11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "BTCI11": {
    "cotacao": 7.44,
@@ -233,33 +233,33 @@
    "cotistas": 213974.0,
    "segmento": "Outros",
    "fonte": "https://investidor10.com.br/fiis/btci11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "GARE11": {
    "cotacao": 7.83,
    "pvp": 0.87,
    "liquidez": 7137360.0,
-   "dy12m": 12.75,
+   "dy12m": 12.77,
    "dividendo": 0.08,
    "vpCota": 9.0,
    "vacancia": 0.0,
    "cotistas": 572718.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/gare11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   },
   "KNSC11": {
    "cotacao": 7.8,
    "pvp": 0.89,
    "liquidez": 8052830.0,
-   "dy12m": 13.59,
+   "dy12m": 13.64,
    "dividendo": 0.08,
    "vpCota": 8.76,
    "vacancia": 0.0,
    "cotistas": 274723.0,
    "segmento": "Multicategoria",
    "fonte": "https://investidor10.com.br/fiis/knsc11/ + https://www.fundamentus.com.br/fii_resultado.php",
-   "atualizadoEm": "2026-12-21T20:59:20+00:00"
+   "atualizadoEm": "2026-12-21T21:15:34+00:00"
   }
  },
  "ranking": [
@@ -7818,5 +7818,5 @@
   }
  ],
  "erros": {},
- "rankingAtualizadoEm": "2026-12-21T20:59:20+00:00"
+ "rankingAtualizadoEm": "2026-12-21T21:15:34+00:00"
 }
