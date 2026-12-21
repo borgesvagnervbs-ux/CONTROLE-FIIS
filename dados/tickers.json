@@ -78,5 +78,9 @@
  {
   "ticker": "KNSC11",
   "tipo": "PAPEL"
+ },
+ {
+  "ticker": "SNME11",
+  "tipo": "FOF"
  }
 ]
