@@ -4,6 +4,10 @@ Atualiza dados/mercado.json com cotação, último rendimento, DY, P/VP e outros
 indicadores dos FIIs listados em dados/tickers.json, e o ranking geral de FIIs
 do Fundamentus (usado para sugerir fundos novos).
 
+O site envia os FIIs da carteira na variável FIIS_DO_SITE ("SNME11:FOF,HGLG11:TIJOLO",
+só códigos e tipos). Os que ainda não estão em dados/tickers.json são incluídos nele
+assim que uma cotação é encontrada, e passam a ser atualizados também no horário diário.
+
 Roda no GitHub Actions (ver .github/workflows/atualizar-dados.yml) ou no seu
 computador:  python scripts/atualizar_dados.py
 
@@ -31,6 +35,9 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
 }
+
+TIPOS = {"TIJOLO", "PAPEL", "FOF", "FIAGRO", "ENERGIA", "HÍBRIDO"}
+MAX_NOVOS = 60  # limite por execução, para caber no tempo do workflow
 
 NUM = r"(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?)"
 
@@ -137,10 +144,12 @@ def coletar_fii(ticker, tipo):
     if (tipo or "").upper() == "FIAGRO":
         urls = [("statusinvest", f"https://statusinvest.com.br/fiagros/{t}"),
                 ("statusinvest", f"https://statusinvest.com.br/fundos-imobiliarios/{t}"),
-                ("investidor10", f"https://investidor10.com.br/fiagros/{t}/")]
+                ("investidor10", f"https://investidor10.com.br/fiagros/{t}/"),
+                ("investidor10", f"https://investidor10.com.br/fiis/{t}/")]
     else:
         urls = [("statusinvest", f"https://statusinvest.com.br/fundos-imobiliarios/{t}"),
-                ("investidor10", f"https://investidor10.com.br/fiis/{t}/")]
+                ("investidor10", f"https://investidor10.com.br/fiis/{t}/"),
+                ("investidor10", f"https://investidor10.com.br/fiagros/{t}/")]
     erros = []
     for fonte, url in urls:
         try:
@@ -223,9 +232,26 @@ def combinar(tk, pagina, rk, anterior):
     return d
 
 
+def fiis_do_site(texto, tickers):
+    """FIIs enviados pelo site que ainda não estão na lista. Ignora o que não for um código válido."""
+    vistos = {i["ticker"].upper() for i in tickers}
+    novos = []
+    for parte in (texto or "").upper().split(","):
+        tk, _, tipo = (p.strip() for p in parte.partition(":"))
+        if not re.fullmatch(r"[A-Z]{4}1[1-3]", tk) or tk in vistos:
+            continue
+        vistos.add(tk)
+        novos.append({"ticker": tk, "tipo": tipo if tipo in TIPOS else "OUTRO"})
+    if len(novos) > MAX_NOVOS:
+        print(f"Aviso: {len(novos)} FIIs novos; incluindo só os {MAX_NOVOS} primeiros.", file=sys.stderr)
+    return novos[:MAX_NOVOS]
+
+
 def main():
     with open(ARQ_TICKERS, encoding="utf-8") as f:
         tickers = json.load(f)
+    novos = fiis_do_site(os.environ.get("FIIS_DO_SITE"), tickers)
+    incluidos = []
     try:
         with open(ARQ_MERCADO, encoding="utf-8") as f:
             mercado = json.load(f)
@@ -246,7 +272,7 @@ def main():
     por_ticker = {r["ticker"]: r for r in mercado.get("ranking") or []}
 
     ok = 0
-    for item in tickers:
+    for item in tickers + novos:
         tk = item["ticker"].upper()
         pagina, erro = coletar_fii(tk, item.get("tipo"))
         d = combinar(tk, pagina, por_ticker.get(tk), mercado["fiis"].get(tk))
@@ -254,6 +280,8 @@ def main():
             d["atualizadoEm"] = agora
             mercado["fiis"][tk] = d
             ok += 1
+            if item in novos:
+                incluidos.append(item)
             print(f"OK   {tk}: cota {d.get('cotacao')} div {d.get('dividendo')} P/VP {d.get('pvp')} DY {d.get('dy12m')}")
             if erro:
                 print(f"     aviso {tk}: {erro}", file=sys.stderr)
@@ -265,7 +293,11 @@ def main():
     mercado["atualizadoEm"] = agora
     with open(ARQ_MERCADO, "w", encoding="utf-8") as f:
         json.dump(mercado, f, ensure_ascii=False, indent=1)
-    print(f"{ok} de {len(tickers)} FIIs atualizados.")
+    if incluidos:
+        with open(ARQ_TICKERS, "w", encoding="utf-8") as f:
+            json.dump(tickers + incluidos, f, ensure_ascii=False, indent=1)
+        print("Incluídos na lista: " + ", ".join(i["ticker"] for i in incluidos))
+    print(f"{ok} de {len(tickers) + len(novos)} FIIs atualizados.")
     if ok == 0 and tickers:
         sys.exit(1)
 

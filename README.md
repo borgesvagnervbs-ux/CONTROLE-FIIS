@@ -16,7 +16,7 @@ Sistema web (HTML, CSS e JavaScript puros) para acompanhar uma carteira de fundo
 |---|---|---|
 | `index.html`, `css/`, `js/` | No seu navegador (GitHub Pages) | Mostra a tabela, guarda suas quantidades **só no seu navegador** (localStorage), faz as análises |
 | `scripts/atualizar_dados.py` | No GitHub Actions, todo dia útil às 18:30 | Lê Status Invest, Investidor10 e Fundamentus e grava `dados/mercado.json` |
-| `dados/tickers.json` | No repositório | Lista de FIIs que o robô deve atualizar |
+| `dados/tickers.json` | No repositório | Lista de FIIs que o robô atualiza; ele inclui sozinho os que você adiciona no site |
 
 Por que assim: um site estático não consegue ler o Status Invest direto do navegador (o site bloqueia, regra de CORS). O GitHub Actions busca os dados no servidor e o site só lê o arquivo pronto.
 
@@ -38,13 +38,13 @@ Depois disso, os dados se atualizam sozinhos de segunda a sexta às 18:30 (horá
 ## Uso do dia a dia
 
 - **Quantidades:** digite na coluna "Quantidade". Fica salvo no navegador.
-- **Adicionar ou remover FII:** use o formulário "Adicionar FII" ou o botão "Remover". Depois copie a lista em **Configurações e backup** e cole no arquivo `dados/tickers.json` do repositório, para o robô passar a atualizar esse FII.
+- **Adicionar ou remover FII:** use o formulário "Adicionar FII" ou o botão "Remover". Com o token do GitHub salvo (veja abaixo), o FII novo entra sozinho na lista do robô e passa a ser atualizado todo dia. Se ele já estava na carteira antes, basta clicar uma vez em **Atualizar dados agora**. Sem o token, copie a lista em **Configurações e backup** e cole em `dados/tickers.json`. Um FII removido do site continua na lista do robô, sem efeito na sua tabela; para tirá-lo, apague a linha dele em `dados/tickers.json`.
 - **Outro computador ou celular:** em Configurações, "Baixar backup" e depois "Restaurar backup" no outro aparelho.
 - **Metas:** altere "Meta de cotas por FII" e "Período (meses)". Na planilha o período era em anos (E4); aqui é em meses, e o investimento por mês divide as cotas que faltam pelo número de meses.
 
 ## Botão "Atualizar dados agora" (sem abrir o GitHub)
 
-Além da atualização automática de segunda a sexta às 18:30, o botão **Atualizar dados agora** no topo do site pede ao GitHub para buscar os dados na hora, mostra o andamento e carrega os valores novos quando termina (de 2 a 5 minutos).
+Além da atualização automática de segunda a sexta às 18:30, o botão **Atualizar dados agora** no topo do site pede ao GitHub para buscar os dados na hora, mostra o andamento e carrega os valores novos quando termina (de 2 a 5 minutos). Ele também envia os códigos e tipos dos FIIs da sua carteira (nunca as quantidades), para o robô incluir os que faltam em `dados/tickers.json`.
 
 Para o botão funcionar, ele precisa de um token do GitHub. Faça uma vez em cada navegador onde for usar:
 
