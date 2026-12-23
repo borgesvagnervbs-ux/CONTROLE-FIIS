@@ -3,6 +3,8 @@
   "use strict";
   const U = {};
   U.BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  /* dividendo por cota: até 3 casas, para não arredondar valores como R$ 0,119 */
+  U.BRL3 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 3 });
   U.N2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   U.N3 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   U.N0 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
