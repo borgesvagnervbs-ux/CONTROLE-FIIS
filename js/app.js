@@ -2,7 +2,7 @@
    análise por FII e relatório geral. */
 (function () {
   "use strict";
-  const { BRL, N0, N2, N3, PCT, el, renderMd, calc, corTipo, fmtData, ler, gravar, apagar } = window.U;
+  const { BRL, BRL3, N0, N2, N3, PCT, el, renderMd, calc, corTipo, fmtData, ler, gravar, apagar } = window.U;
   const $ = (id) => document.getElementById(id);
 
   /* Carteira inicial: a mesma da planilha (aba TABELA FIIS). */
@@ -61,12 +61,12 @@
     });
   }
 
-  /* Sobra (+, verde) ou falta (−, vermelho) de cotas em relação ao número mágico. */
-  function magicoTd(sobra) {
+  /* Sobra (+, verde) ou falta (−, vermelho) de cotas em relação a um alvo (número mágico ou meta). */
+  function sobraTd(sobra, alvo) {
     const n = Math.round(sobra);
     if (!Number.isFinite(n)) return el("td", { class: "num", text: "–" });
     const txt = n > 0 ? "+" + N0.format(n) : n < 0 ? "\u2212" + N0.format(-n) : "0";
-    return el("td", { class: "num " + (n > 0 ? "pos" : n < 0 ? "neg" : ""), text: txt, title: n >= 0 ? "Cotas a mais que o número mágico" : "Cotas que faltam para o número mágico" });
+    return el("td", { class: "num " + (n > 0 ? "pos" : n < 0 ? "neg" : ""), text: txt, title: (n > 0 ? "Cotas a mais que " : n < 0 ? "Cotas que faltam para " : "Você atingiu ") + alvo });
   }
 
   function numTd(v, fmt, cls) { return el("td", { class: "num " + (cls || ""), text: Number.isFinite(v) ? fmt.format(v) : "–" }); }
@@ -79,6 +79,7 @@
     if (chave === "tk") return r.f.id;
     if (chave === "pvp") return r.pvp;
     if (chave === "sobra") return r.c.C - r.c.J;
+    if (chave === "M") return -r.c.M;             // a coluna mostra sobra (+) ou falta (−)
     return r.c[chave];
   }
 
@@ -101,9 +102,9 @@
     const tb = $("tbody"); tb.textContent = "";
     if (!fiis.length) tb.append(el("tr", {}, el("td", { class: "empty", colspan: "22", text: "Nenhum FII na carteira. Adicione o primeiro no card “Adicionar FII” acima." })));
     else if (!linhas.length) tb.append(el("tr", {}, el("td", { class: "empty", colspan: "22", text: "Nenhum FII dos tipos selecionados." })));
-    const tot = { C: 0, F: 0, Gs: 0, Gn: 0, I: 0, J: 0, M: 0, N: 0, O: 0, P: 0, R: 0, L: 0 };
+    const tot = { C: 0, D: 0, E: 0, F: 0, Gs: 0, Gn: 0, I: 0, J: 0, M: 0, N: 0, O: 0, P: 0, R: 0, L: 0 };
     for (const { f, c, pvp } of linhas) {
-      tot.C += c.C; tot.F += c.F; if (c.D) { tot.Gs += c.G; tot.Gn++; } tot.I += c.I; tot.J += c.J; tot.M += c.M; tot.N += c.N; tot.O += c.O; tot.P += c.P; tot.R += c.R; tot.L += c.L;
+      tot.C += c.C; tot.D += c.D; tot.E += c.E; tot.F += c.F; if (c.D) { tot.Gs += c.G; tot.Gn++; } tot.I += c.I; tot.J += c.J; tot.M += c.M; tot.N += c.N; tot.O += c.O; tot.P += c.P; tot.R += c.R; tot.L += c.L;
       const t = f.tipo || "OUTRO";
 
 
@@ -126,17 +127,17 @@
       tb.append(tr);
       tr.append(
         tk, el("td", { class: "l" }, chip), el("td", { class: "num qtd", id: "qty-" + f.id, text: N0.format(c.C) }),
-        numTd(c.D, BRL), numTd(c.E, N3), numTd(c.F, BRL), numTd(c.G, PCT, corDyM), numTd(c.H, PCT, corDyA),
+        numTd(c.D, BRL), numTd(c.E, BRL3), numTd(c.F, BRL), numTd(c.G, PCT, corDyM), numTd(c.H, PCT, corDyA),
         numTd(pvp, N2, corPvp),
-        numTd(c.I, BRL), numTd(c.J, N0), magicoTd(c.C - c.J), numTd(c.L, N0), numTd(c.M, N0, c.M <= 0 ? "pos" : ""),
+        numTd(c.I, BRL), numTd(c.J, N0), sobraTd(c.C - c.J, "o número mágico"), numTd(c.L, N0), sobraTd(-c.M, "a meta"),
         numTd(c.N, BRL), numTd(c.O, BRL), numTd(c.P, BRL), numTd(c.Q, N0), numTd(c.R, BRL), numTd(c.S, BRL),
         an, el("td", {}, botaoRemover(f.id)));
     }
     const GavgF = tot.Gn ? tot.Gs / tot.Gn : 0;
     const tf = $("tfoot"); tf.textContent = "";
     if (linhas.length) tf.append(el("tr", {}, el("td", { class: "tk", text: filtroTipos ? "Total filtrado" : "Total" }), el("td", { class: "l", text: linhas.length + " FIIs" }),
-      numTd(tot.C, N0), el("td"), el("td"), numTd(tot.F, BRL), numTd(GavgF, PCT, GavgF ? (GavgF >= 0.01 ? "pos" : "neg") : ""), numTd(GavgF * 12, PCT, GavgF ? (GavgF * 12 >= 0.12 ? "pos" : "neg") : ""), el("td"), numTd(tot.I, BRL),
-      numTd(tot.J, N0), magicoTd(tot.C - tot.J), numTd(tot.L, N0), numTd(tot.M, N0), numTd(tot.N, BRL), numTd(tot.O, BRL), numTd(tot.P, BRL),
+      numTd(tot.C, N0), numTd(tot.D, BRL), numTd(tot.E, BRL3), numTd(tot.F, BRL), numTd(GavgF, PCT, GavgF ? (GavgF >= 0.01 ? "pos" : "neg") : ""), numTd(GavgF * 12, PCT, GavgF ? (GavgF * 12 >= 0.12 ? "pos" : "neg") : ""), el("td"), numTd(tot.I, BRL),
+      numTd(tot.J, N0), sobraTd(tot.C - tot.J, "o número mágico"), numTd(tot.L, N0), sobraTd(-tot.M, "a meta"), numTd(tot.N, BRL), numTd(tot.O, BRL), numTd(tot.P, BRL),
       numTd(Math.max(1, +cfg.meses || 12), N0), numTd(tot.R, BRL), numTd(tot.R - tot.F, BRL), el("td"), el("td")));
 
     // resumo e gráfico sempre com a carteira inteira
